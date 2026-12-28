@@ -1,0 +1,26 @@
+[
+  {
+    "file": "decoder.onnx",
+    "size": 173796,
+    "sha256": "6ff43581f1d2b46aa61764c2729a8d33985b51cb6c8088cf36ffee3fd70355eb",
+    "url": "https://huggingface.co/cgb/triposr-onnx-webgpu/resolve/6f63d20348a169e9a2f04bdd8c520816dd3200e0/decoder.onnx"
+  },
+  {
+    "file": "triplane_q8.onnx",
+    "size": 885712,
+    "sha256": "7721f5a45e79e02de8c6e909c21fb8e922fd0b594038a8fc1cfefa42c79ad6d5",
+    "url": "https://huggingface.co/cgb/triposr-onnx-webgpu/resolve/6f63d20348a169e9a2f04bdd8c520816dd3200e0/triplane_q8.onnx"
+  },
+  {
+    "file": "triplane_q8.onnx.data",
+    "size": 483785728,
+    "sha256": "50bf9b1c1218dc2c7fb6051d0d2cb7a48a1c5f75cc86e67a9d0e09a931298e35",
+    "url": "https://huggingface.co/cgb/triposr-onnx-webgpu/resolve/6f63d20348a169e9a2f04bdd8c520816dd3200e0/triplane_q8.onnx.data"
+  },
+  {
+    "file": "isnetis.onnx",
+    "size": 176069933,
+    "sha256": "f15622d853e8260172812b657053460e20806f04b9e05147d49af7bed31a6e99",
+    "url": "https://huggingface.co/skytnt/anime-seg/resolve/493cb60893f47441b26ec4fb9a306bce9e342982/isnetis.onnx"
+  }
+]

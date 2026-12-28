@@ -1,0 +1,2 @@
+d2c9f76164df54779a3bc358da6ba5957b829bc01286c64e7c33ea82fbd23d17  Saki-Setup.exe
+c0ba7bc8e51f590976832b9db3cca14f0d2c2abfda73835207b0d7c38432bccc  Saki-Portable.zip

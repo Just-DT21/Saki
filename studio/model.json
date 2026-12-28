@@ -1,0 +1,96 @@
+{
+  "repo": "John6666/wai-nsfw-illustrious-sdxl-v150-sdxl",
+  "revision": "dd4893626fc4d5559300c43a67b8ebe3375c469d",
+  "files": [
+    {
+      "path": "model_index.json",
+      "size": 721,
+      "sha256": "5488341d01c8e9e3f1beaea12c24e217e74f42ddee08a8001331daefadc456d0"
+    },
+    {
+      "path": "scheduler/scheduler_config.json",
+      "size": 537,
+      "sha256": "5494dc2131b6fff35f31bd365ce32f83812c281a5ae7abcca82727bbc1b9f396"
+    },
+    {
+      "path": "text_encoder/config.json",
+      "size": 584,
+      "sha256": "3d46e6d74a7ee140e056f5b29b666f51e76647d5019578253165f1623c2b459b"
+    },
+    {
+      "path": "text_encoder/model.safetensors",
+      "size": 246144152,
+      "sha256": "ca7eacc4788a9b3fda22ab0bbb5f391b1e0163af09b6b601e09175ee813e1291"
+    },
+    {
+      "path": "text_encoder_2/config.json",
+      "size": 594,
+      "sha256": "d3e6e64bce9ccb1a96131395ab7e36b98aa76c197b7cbf2594f4d2207ee45d61"
+    },
+    {
+      "path": "text_encoder_2/model.safetensors",
+      "size": 1389382176,
+      "sha256": "b1a9b98328e1bc13249d310a8befabef2edf8d8309c7966452de8a0e53e6da2f"
+    },
+    {
+      "path": "tokenizer/merges.txt",
+      "size": 573514,
+      "sha256": "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    },
+    {
+      "path": "tokenizer/special_tokens_map.json",
+      "size": 496,
+      "sha256": "c8227988aadac941e93b5ffef08b4add8ccbdb26404a62b3e41f61eef119b252"
+    },
+    {
+      "path": "tokenizer/tokenizer_config.json",
+      "size": 734,
+      "sha256": "2edbd316072af0382bb999f82b007ad8af159d6277648e29b7747d72c3add791"
+    },
+    {
+      "path": "tokenizer/vocab.json",
+      "size": 1109372,
+      "sha256": "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    },
+    {
+      "path": "tokenizer_2/merges.txt",
+      "size": 573514,
+      "sha256": "0bc7695944744789d6fd6d0ab754bcbbb9e36f1c182df0a006d619ce70a1e052"
+    },
+    {
+      "path": "tokenizer_2/special_tokens_map.json",
+      "size": 484,
+      "sha256": "a83f5831a70d1d21c057186d35aaa504894103d24ee905baa99bc7e83ceb70ee"
+    },
+    {
+      "path": "tokenizer_2/tokenizer_config.json",
+      "size": 893,
+      "sha256": "6e6c80bd367c7b39df2d7add74577ffd79d0840f3aa96e3b5893b95230743bcf"
+    },
+    {
+      "path": "tokenizer_2/vocab.json",
+      "size": 1109372,
+      "sha256": "fd67774a869730a6b27bf53d3e434e72054f2a825873c7af3bece183bb1f791e"
+    },
+    {
+      "path": "unet/config.json",
+      "size": 1844,
+      "sha256": "e62ab2939fa256bf92b2084746beb0e519c7ffe3799415fbf8b8e7482161fc53"
+    },
+    {
+      "path": "unet/diffusion_pytorch_model.safetensors",
+      "size": 5135149760,
+      "sha256": "8e7f07c975097204369e9d8e0d3e5433376908b6827f17878e80ed784e1d304f"
+    },
+    {
+      "path": "vae/config.json",
+      "size": 838,
+      "sha256": "010c0eaee5124129c334b90de576cbe3b6cc805120a843ce662b7cff82bdf890"
+    },
+    {
+      "path": "vae/diffusion_pytorch_model.safetensors",
+      "size": 167335342,
+      "sha256": "6353737672c94b96174cb590f711eac6edf2fcce5b6e91aa9d73c5adc589ee48"
+    }
+  ]
+}

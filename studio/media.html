@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="session" content="__KEY__" />
+    <title>Saki · Motion &amp; Mesh</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/ui.css" />
+    <link rel="stylesheet" href="/common.css" />
+    <script defer src="/orbit.js"></script>
+    <script defer src="/ui.js"></script>
+  </head>
+  <body>
+    <div class="top">
+      <a class="brandName" href="/"><img src="/mark.svg" alt="" />Saki</a>
+      <div class="pages">
+        <a href="/#chat">Chat</a><a href="/#images">Images</a
+        ><a class="active" href="/media">Motion &amp; 3D</a>
+      </div>
+      <a class="local" href="/"><i></i><span id="status">Connecting</span></a>
+    </div>
+    <main>
+      <section class="card" id="controls">
+        <nav>
+          <button id="movie" class="active" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="2" y="5" width="14" height="14" rx="3" />
+              <path d="m16 10 6-4v12l-6-4" /></svg
+            >Video
+          </button>
+          <button id="mesh" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" /></svg>3D
+            mesh
+          </button>
+        </nav>
+        <div class="model">
+          <strong id="model">LTX-Video 2B</strong><span id="modelBadge">DISTILLED</span>
+        </div>
+        <div class="row">
+          <label for="pick">Source image</label><button id="choose">Browse files</button>
+        </div>
+        <input type="file" accept="image/png,image/jpeg,image/webp" hidden id="pick" />
+        <button id="drop">
+          <span class="plus" id="add">+</span><img alt="" hidden id="mini" /><span
+            ><b id="sourceName">Drop an image here</b
+            ><small id="sourceStat">PNG, JPG or WebP · 15 MB max</small></span
+          >
+        </button>
+        <div id="recent" hidden>
+          <div class="row"><span>Saki images</span><button id="refresh">Refresh</button></div>
+          <div id="images"></div>
+        </div>
+        <div id="videoFields">
+          <div class="row">
+            <label for="prompt">Motion prompt</label><button id="example">Try an example</button>
+          </div>
+          <textarea
+            id="prompt"
+            maxlength="450"
+            rows="3"
+            placeholder="Describe the subject, movement and camera…"
+          >
+The subject moves naturally in a gentle breeze. The camera slowly moves closer. Soft consistent lighting, smooth motion, detailed animation.</textarea
+          >
+          <div class="row"><label>Duration</label><small id="count">1 shot</small></div>
+          <div class="durations">
+            <button data-seconds="3" class="active">3s test</button
+            ><button data-seconds="15">15s</button><button data-seconds="30">30s</button
+            ><button data-seconds="60">60s</button>
+          </div>
+          <div class="fields">
+            <div>
+              <label for="size">Long edge</label
+              ><select id="size">
+                <option value="320">320 px · Low</option>
+                <option value="448">448 px</option>
+                <option value="512">512 px</option>
+              </select>
+            </div>
+            <div>
+              <label for="seed">Seed</label
+              ><input id="seed" type="number" step="1" min="0" max="4294967295" placeholder="Random" />
+            </div>
+          </div>
+          <label for="style">Sequence</label
+          ><select id="style">
+            <option value="continue">Continue from the previous frame</option>
+            <option value="shots">New takes from the original image</option>
+          </select>
+          <p class="hint" id="sequenceHint">
+            Start with a short test. Longer clips can drift from the original image.
+          </p>
+        </div>
+        <div id="meshFields" hidden>
+          <label for="resolution">Surface detail</label>
+          <select id="resolution">
+            <option value="80">Draft · 80³</option>
+            <option selected value="128">Standard · 128³</option>
+            <option value="192">Fine · 192³</option>
+          </select>
+          <label class="check"
+            ><input type="checkbox" id="cutout" checked />Auto cutout for anime illustrations</label
+          >
+          <p class="hint">
+            Use one full subject, ideally on a transparent background. Existing transparency is
+            preserved. For objects, use a cutout PNG.
+          </p>
+          <p class="hint">
+            The back is inferred from one view. Export includes vertex colors. Rigging, joints and
+            animation are separate steps.
+          </p>
+        </div>
+        <div id="cost">Checking local files…</div>
+        <button class="main" id="generate">Generate video</button
+        ><button class="main cancel" hidden id="pause">Pause after current step</button>
+      </section>
+      <section class="right">
+        <div class="row title">
+          <h1 id="heading">Preview</h1>
+          <button id="folder">
+            <svg viewBox="0 0 24 24"><path d="M2 19V5h7l3 3h10v11ZM2 11h20" /></svg>Open folder
+          </button>
+        </div>
+        <div class="stage" id="stage">
+          <div id="blank">
+            <svg viewBox="0 0 160 132" aria-hidden="true">
+              <g fill="none" stroke="currentColor">
+                <path d="m80 6 58 32v57L80 126 22 95V38Zm-58 32 58 32 58-32M80 70v56" />
+                <path opacity=".45" d="m80 23 43 24v39L80 110 37 86V47Zm-43 24 43 24 43-24M80 6v64" />
+                <ellipse cx="80" cy="70" rx="78" ry="17" transform="rotate(-20 80 70)" />
+              </g></svg
+            ><strong>Start with one image</strong>
+            <p>Choose a Saki render or drop a file here.</p>
+          </div>
+          <img id="still" hidden alt="Selected source" />
+          <video hidden controls playsinline preload="metadata" id="play"></video>
+          <canvas hidden id="orbit" aria-label="3D model. Drag to rotate, scroll to zoom."></canvas>
+          <div id="working" hidden>
+            <div class="row"><b id="phase">Preparing</b><span id="elapsed"></span></div>
+            <progress id="progress" max="100"></progress>
+            <div class="row"><span id="task" role="status"></span><span id="pct"></span></div>
+          </div>
+        </div>
+        <div class="row info">
+          <span id="details">24 fps · Silent MP4</span>
+          <div class="links">
+            <button id="back" hidden>Show source</button><button id="resume" hidden>Resume</button
+            ><button id="asLoop" hidden>Use as avatar</button
+            ><a download id="download" hidden>Save MP4</a>
+          </div>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <div class="row archive">
+          <h2>Recent projects</h2>
+          <small id="archiveInfo">On this PC</small>
+        </div>
+        <div id="projects"><p>No renders yet.</p></div>
+      </section>
+    </main>
+    <footer>
+      <span>Local processing · Saki outputs / motion</span
+      ><span>Keep the console open. Ctrl+C to exit.</span>
+    </footer>
+  </body>
+</html>

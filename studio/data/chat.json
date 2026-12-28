@@ -1,0 +1,100 @@
+{
+  "engine": {
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13741/llama-b13741-bin-win-cpu-x64.zip",
+    "file": "llama-b13741-bin-win-cpu-x64.zip",
+    "size": 27794963,
+    "sha256": "dd28a4ee4d7915d3b41505f4d7319091707874d8fdfe9d1420a238f465793b03"
+  },
+  "models": [
+    {
+      "title": "MiniFantasy 4B",
+      "notes": "Expressive character writing · English",
+      "repo": "Nubinu/Qwen3.5-4B-MiniFantasy-GGUF",
+      "url": "https://huggingface.co/Nubinu/Qwen3.5-4B-MiniFantasy-GGUF/resolve/84d82263ef444991519d30b63c2d73482659b23e/Q4_K_M/Qwen3.5-4B-MiniFantasy-Q4_K_M.gguf",
+      "file": "Qwen3.5-4B-MiniFantasy-Q4_K_M.gguf",
+      "size": 2708796576,
+      "sha256": "518915429d55e105cae2c44ae1138088ea0d5230cacff3bd5299ea13fd0397f3",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Qwen3.5 4B",
+      "notes": "Multilingual · try this for Hinglish",
+      "repo": "unsloth/Qwen3.5-4B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf",
+      "file": "Qwen3.5-4B-Q4_K_M.gguf",
+      "size": 2740937888,
+      "sha256": "00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Qwen3.5 2B",
+      "notes": "Smallest download · short replies",
+      "repo": "unsloth/Qwen3.5-2B-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+      "file": "Qwen3.5-2B-Q4_K_M.gguf",
+      "size": 1280835840,
+      "sha256": "aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Qwen3 4B Instruct",
+      "notes": "Dialogue and following detailed directions",
+      "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+      "url": "https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/a06e946bb6b655725eafa393f4a9745d460374c9/Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "file": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+      "size": 2497281120,
+      "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Stheno 8B",
+      "notes": "Longer roleplay · slower on CPU",
+      "repo": "bartowski/L3-8B-Stheno-v3.2-GGUF",
+      "url": "https://huggingface.co/bartowski/L3-8B-Stheno-v3.2-GGUF/resolve/dcf7446b0049ee524188ea0b15bd9a5e24cd889b/L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+      "file": "L3-8B-Stheno-v3.2-Q4_K_M.gguf",
+      "size": 4920734240,
+      "sha256": "8e98c1953f9c04e060fd9640bbe866685c844363a2360f09099b79c6c9195fc4",
+      "license": "cc-by-nc-4.0"
+    },
+    {
+      "title": "MiniFantasy Gemma 4",
+      "notes": "Large character model · 24 GB RAM suggested",
+      "repo": "Nubinu/Gemma4-E4B-MiniFantasy-V1-GGUF",
+      "url": "https://huggingface.co/Nubinu/Gemma4-E4B-MiniFantasy-V1-GGUF/resolve/0affbba89d649061eea151c3266a026d23961f27/Q4_K_M/Gemma4-E4B-MiniFantasy-V1-Q4_K_M.gguf",
+      "file": "Gemma4-E4B-MiniFantasy-V1-Q4_K_M.gguf",
+      "size": 5335290656,
+      "sha256": "e67009205385bd00852f4aa722cf4c49dcf6892cd34c29c265c36a3014906cc2",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Qwen3.8 4B RP",
+      "notes": "Experimental roleplay fine-tune",
+      "repo": "Austriani/Qwen3.8-4B-Distill-ARA-Abliterated-RP-GGUF",
+      "url": "https://huggingface.co/Austriani/Qwen3.8-4B-Distill-ARA-Abliterated-RP-GGUF/resolve/0e2c33bd5f7f782033a33ca79c2ede0927ff681d/Qwen3.8-4B-Heretic-BF16-Q4_K_M.gguf",
+      "file": "Qwen3.8-4B-Heretic-BF16-Q4_K_M.gguf",
+      "size": 2708804576,
+      "sha256": "9fce71255f213f2800f625f9041f91033a7363223a3c8aea1f80d935a28ad106",
+      "license": "apache-2.0"
+    },
+    {
+      "title": "Stheno 3.4 8B",
+      "notes": "Character writing · slower on CPU",
+      "repo": "bartowski/Llama-3.1-8B-Stheno-v3.4-GGUF",
+      "url": "https://huggingface.co/bartowski/Llama-3.1-8B-Stheno-v3.4-GGUF/resolve/c723084e4438dc763cd01ea6ac78754946dba48f/Llama-3.1-8B-Stheno-v3.4-Q4_K_M.gguf",
+      "file": "Llama-3.1-8B-Stheno-v3.4-Q4_K_M.gguf",
+      "size": 4920735232,
+      "sha256": "ca635b6dad84f3d093ab5cf93d88e809d8d5e6e7e1729cf94e597e46e69d6793",
+      "license": "cc-by-nc-4.0"
+    },
+    {
+      "title": "Lunaris 8B",
+      "notes": "Creative roleplay · slower on CPU",
+      "repo": "bartowski/L3-8B-Lunaris-v1-GGUF",
+      "url": "https://huggingface.co/bartowski/L3-8B-Lunaris-v1-GGUF/resolve/483b735b244894b759d0e9e54024e8a951258f25/L3-8B-Lunaris-v1-Q4_K_M.gguf",
+      "file": "L3-8B-Lunaris-v1-Q4_K_M.gguf",
+      "size": 4920734240,
+      "sha256": "ef1d393f125be8c608859eeb4f26185ad90c7fc9cba41c96e847e77cdbcada18",
+      "license": "llama3"
+    }
+  ]
+}

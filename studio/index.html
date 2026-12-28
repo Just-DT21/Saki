@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="session" content="__KEY__" />
+    <title>Saki · Local studio</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/common.css" />
+    <link rel="stylesheet" href="/saki.css" />
+    <script defer src="/avatar.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <div class="top">
+      <a class="brandName" href="/"><img src="/mark.svg" alt="" />Saki</a>
+      <div class="pages">
+        <a href="#chat" id="chatTab">Chat</a><a href="#images" id="imageTab">Images</a
+        ><a href="/media">Motion &amp; 3D</a>
+      </div>
+      <button class="local" id="models">
+        <i></i><span id="modelLabel">On this device</span> <b>⌄</b>
+      </button>
+    </div>
+    <main id="chat">
+      <aside>
+        <div id="hero">
+          <div id="portrait"></div>
+          <video id="liveClip" loop autoplay muted playsinline hidden></video
+          ><img hidden id="refView" alt="Saved reference" />
+          <div class="over">
+            <div class="tag"><i></i> AI character</div>
+            <button id="new" title="Add a new character" aria-label="New character">+</button>
+          </div>
+          <div class="who">
+            <h1 id="name">Mira</h1>
+            <span id="age"></span>
+            <p id="desc"></p>
+          </div>
+        </div>
+        <div class="asideFoot">
+          <select id="characters" aria-label="Change character"></select
+          ><button class="accent" id="edit">Edit character</button>
+        </div>
+      </aside>
+      <section id="conversation">
+        <div class="chatHead">
+          <div><strong id="title">Conversation</strong><small id="mode">Local session</small></div>
+          <div class="group">
+            <button id="voice" title="Learn a writing style">Import style</button
+            ><button id="memory">Memory</button
+            ><button id="more" aria-label="Chat settings" title="Chat settings">•••</button>
+          </div>
+        </div>
+        <div id="messages" role="log" aria-live="polite"></div>
+        <div class="composer">
+          <div class="ideas" id="ideas">
+            <button id="starter">What are you sketching?</button
+            ><button id="shot">Send me a selfie</button>
+          </div>
+          <form id="write">
+            <button type="button" id="camera" title="Describe a picture" aria-label="Request a picture">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"
+                />
+                <circle cx="12" cy="13" r="4" />
+              </svg>
+            </button>
+            <textarea
+              required
+              maxlength="1300"
+              rows="1"
+              id="text"
+              placeholder="Message Mira…"
+              aria-label="Your message"
+            ></textarea>
+            <button class="accent" id="send" title="Send" aria-label="Send">
+              <svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+            </button>
+          </form>
+          <div class="fine">
+            Private on this PC <b>·</b> AI replies <b>·</b> Type /pic followed by a scene
+          </div>
+        </div>
+      </section>
+    </main>
+    <main id="images" hidden>
+      <section class="paintForm">
+        <h2>Image studio</h2>
+        <p>WAI Illustrious v15 · SDXL</p>
+        <form id="paint">
+          <label
+            >Scene<textarea
+              id="scene"
+              rows="4"
+              required
+              maxlength="800"
+              placeholder="Describe your image, pose, setting and light…"
+            ></textarea>
+          </label>
+          <div class="group">
+            <button id="useLook" type="button">Use character</button
+            ><button id="example" type="button">Example</button>
+          </div>
+          <label
+            >Negative prompt<textarea id="negative" rows="2" maxlength="800">
+low quality, text, watermark, multiple views</textarea
+            >
+          </label>
+          <label
+            >Reference image<input type="file" id="inputRef" accept="image/png,image/webp,image/jpeg"
+          /></label>
+          <div id="refTools" hidden>
+            <img id="refThumb" alt="Reference" /><button type="button" id="removeInput">Remove</button
+            ><label
+              >Change strength <output id="amount"></output
+              ><input id="imgStrength" type="range" min=".25" max="1" value=".55" step=".05"
+            /></label>
+          </div>
+          <div class="pair">
+            <label
+              >Size<select id="size">
+                <option>512x512</option>
+                <option>576x768</option>
+                <option>640x640</option>
+                <option>768x576</option>
+                <option>640x896</option>
+                <option>896x640</option>
+                <option>768x768</option>
+              </select></label
+            ><label
+              >Seed<input type="number" min="0" max="4294967295" id="seed" placeholder="Random"
+            /></label>
+          </div>
+          <div class="pair">
+            <label>Steps<input id="steps" type="number" min="4" max="40" value="20" required /></label
+            ><label
+              >Guidance<input id="cfg" type="number" min="1" max="10" step=".5" value="4" required
+            /></label>
+          </div>
+          <small id="weightInfo"></small><button class="accent" id="generate">Generate image</button>
+        </form>
+      </section>
+      <section class="canvas">
+        <div id="art">
+          <div id="empty">
+            <img src="/mark.svg" alt="" />
+            <p>New images will appear here</p>
+          </div>
+          <img hidden id="output" alt="Generated illustration" />
+        </div>
+        <div id="actions" hidden>
+          <small id="details"></small>
+          <div class="group">
+            <button id="reuse">Reuse settings</button><button id="adopt">Set portrait</button
+            ><a id="animate" href="/media">Animate / 3D</a><a id="download" download>Save PNG</a>
+          </div>
+        </div>
+        <h3>Recent images</h3>
+        <div id="gallery"></div>
+      </section>
+    </main>
+    <div id="job" hidden>
+      <span id="jobLabel" role="status"></span><progress max="100" id="bar"></progress
+      ><button id="stop">Stop</button>
+    </div>
+    <div id="alert" hidden role="alert"></div>
+    <dialog id="editor">
+      <div class="cap">
+        <h2>Character studio</h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <div class="tabs">
+        <button data-tab="profile">Appearance</button><button data-tab="tone">Personality</button
+        ><button data-tab="import">Chat style</button><button data-tab="notes">Memory</button>
+      </div>
+      <form id="profileForm">
+        <div class="inner">
+          <section id="profile">
+            <div class="profileGrid">
+              <div>
+                <div id="miniAvatar"></div>
+                <img id="draftRef" alt="Character reference" hidden />
+              </div>
+              <div>
+                <div class="pair">
+                  <label>Name<input data-field="name" maxlength="36" required /></label
+                  ><label
+                    >Age · 18+<input data-field="age" type="number" min="18" max="110" required
+                  /></label>
+                </div>
+                <label
+                  >Describe her appearance for pictures<textarea
+                    data-field="look"
+                    rows="3"
+                    maxlength="240"
+                    required
+                  ></textarea>
+                </label>
+                <label
+                  >Animated avatar<select data-field="cut">
+                    <option value="long">Long waves</option>
+                    <option value="bob">Short bob</option>
+                  </select></label
+                >
+                <div class="swatches">
+                  <label>Hair<input type="color" data-field="hair" /></label
+                  ><label>Eyes<input type="color" data-field="eyes" /></label
+                  ><label>Skin<input type="color" data-field="skin" /></label
+                  ><label>Jacket<input type="color" data-field="cloth" /></label>
+                </div>
+                <small
+                  >Colors change the animated preview. Describe matching colors in the picture prompt
+                  above.</small
+                >
+              </div>
+            </div>
+            <label id="clearLoopWrap" class="check" hidden
+              ><input type="checkbox" id="clearLoop" /> Remove this looping portrait and show the still
+              avatar</label
+            ><label
+              >Portrait reference · optional<input
+                id="ref"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+            /></label>
+            <label class="check" id="permitWrap" hidden
+              ><input type="checkbox" id="permit" /> I own this illustration or have permission to use
+              it. This is a fictional adult, not a real person's identity.</label
+            >
+            <div class="group">
+              <button type="button" id="remove">Remove reference</button
+              ><small
+                >A saved portrait replaces the live drawing. Use Motion &amp; 3D to animate a generated
+                picture.</small
+              >
+            </div>
+            <div class="pair">
+              <label
+                >Picture consistency<select data-field="method">
+                  <option value="soft">Reference + fixed seed</option>
+                  <option value="face">Face adapter · +3.38 GB</option>
+                  <option value="tags">Description + seed only</option>
+                </select></label
+              ><label
+                >Character seed<input data-field="seed" type="number" min="0" max="4294967295" required
+              /></label>
+            </div>
+            <label
+              >Reference change <output id="strengthOut"></output
+              ><input data-field="strength" type="range" min=".25" max=".90" step=".05" /></label
+            ><small
+              >Lower keeps the reference closer. The face adapter uses a centered crop instead. If
+              there’s no portrait, the first chat picture becomes the reference.</small
+            >
+          </section>
+          <section id="tone" hidden>
+            <label
+              >Your nickname (optional)<input
+                data-field="nickname"
+                maxlength="36"
+                placeholder="What should she call you?" /></label
+            ><label
+              >Personality and behavior<textarea
+                data-field="persona"
+                rows="3"
+                maxlength="650"
+              ></textarea>
+            </label>
+            <label
+              >How she talks<textarea data-field="voice" rows="2" maxlength="420"></textarea>
+            </label>
+            <div class="pair">
+              <label
+                >Language<select data-field="language">
+                  <option>Match my language</option>
+                  <option>Hinglish in Roman script</option>
+                  <option>English</option>
+                  <option>Hindi</option>
+                  <option>Spanish</option>
+                  <option>Japanese</option>
+                </select></label
+              >
+              <label
+                >Reply length<select data-field="length">
+                  <option>one to three short sentences</option>
+                  <option>one quick text</option>
+                  <option>a thoughtful paragraph</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Relationship and scene<textarea data-field="setting" maxlength="350" rows="2"></textarea>
+            </label>
+            <label
+              >Opening message<textarea data-field="greeting" maxlength="380" rows="2"></textarea>
+            </label>
+            <label>Boundaries<textarea data-field="limits" rows="2" maxlength="350"></textarea></label>
+            <label class="check"
+              ><input data-field="adult" type="checkbox" /> Adult roleplay · I am 18+ and all characters
+              are fictional, consenting adults.</label
+            >
+          </section>
+          <section id="import" hidden>
+            <h3>Learn a texting style</h3>
+            <p>
+              Use your own writing or a chat you have permission to use. Select one speaker. Only a
+              sample goes to the local model. Review the suggestion and remove any personal details.
+            </p>
+            <label
+              >WhatsApp TXT, plain text or JSON file<input
+                id="log"
+                type="file"
+                accept=".txt,.json,text/plain,application/json"
+            /></label>
+            <label>Speaker<select id="speaker"></select></label>
+            <label
+              >Selected messages · up to 3,600 characters<textarea
+                id="sample"
+                maxlength="3600"
+                rows="5"
+                placeholder="Paste a few example texts here instead…"
+              ></textarea></label
+            ><small id="stats"></small>
+            <label class="check"
+              ><input id="allowStyle" type="checkbox" /> I have permission to use these messages.</label
+            >
+            <button type="button" id="analyse">Analyze with local AI</button
+            ><small id="styleState" role="status"></small>
+            <label
+              >Editable style notes<textarea
+                data-field="style"
+                rows="4"
+                maxlength="440"
+                placeholder="The analysis will appear here. Only the notes are saved."
+              ></textarea>
+            </label>
+          </section>
+          <section id="notes" hidden>
+            <h3>Pinned memories</h3>
+            <p>
+              Store key details that should carry into every reply. Saki also checks recent messages and
+              retrieves matching older conversations for this character.
+            </p>
+            <label
+              >Always remember<textarea
+                data-field="memory"
+                rows="6"
+                maxlength="850"
+                placeholder="My nickname, recurring jokes and things we enjoy…"
+              ></textarea>
+            </label>
+            <p>
+              Saved locally in plain text. Clearing chat keeps your pinned notes. Deleting a character
+              leaves exported images and media projects on disk.
+            </p>
+            <div class="group">
+              <button type="button" id="clear">Clear chat</button
+              ><button type="button" class="danger" id="delete">Delete character</button>
+            </div>
+          </section>
+        </div>
+        <div class="bottom">
+          <span id="formError" role="alert"></span><button type="button" data-close>Cancel</button
+          ><button class="accent" id="saveProfile">Save character</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="modelBox">
+      <div class="cap">
+        <h2>Chat models</h2>
+        <button data-close aria-label="Close">×</button>
+      </div>
+      <div class="inner">
+        <p>
+          One model at a time, running locally on the CPU. First use downloads a verified file and a 28
+          MB runtime. Check the model card before downloading.
+        </p>
+        <div id="choices"></div>
+      </div>
+      <div class="bottom">
+        <button id="install">Download &amp; load</button
+        ><button class="accent" id="useModel">Use model</button>
+      </div>
+    </dialog>
+    <dialog id="viewer">
+      <div class="cap">
+        <a id="fullDownload" download>Save PNG</a><a id="fullMotion">Animate / 3D</a
+        ><button data-close>×</button>
+      </div>
+      <img id="large" alt="Full illustration" />
+    </dialog>
+  </body>
+</html>
